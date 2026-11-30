@@ -83,38 +83,33 @@
         </div>
         <div class="certificate-toolbar" aria-label="Filter certificates">
           <div class="certificate-filters" role="group" aria-label="Filter by category">
-            <button class="certificate-filter active" type="button" data-filter="all" aria-pressed="true">All <span>1</span></button>
+            <button class="certificate-filter active" type="button" data-filter="all" aria-pressed="true">All <span>0</span></button>
             <button class="certificate-filter" type="button" data-filter="business" aria-pressed="false">Business</button>
             <button class="certificate-filter" type="button" data-filter="digital-skills" aria-pressed="false">Digital Skills</button>
             <button class="certificate-filter" type="button" data-filter="technology" aria-pressed="false">Technology</button>
           </div>
-          <p class="certificate-count" id="certificate-count" aria-live="polite">1 certificate</p>
+          <p class="certificate-count" id="certificate-count" aria-live="polite">0 certificates</p>
         </div>
         <div class="certificate-grid" id="certificate-grid">
-          <article class="certificate-card" data-category="business digital-skills">
-            <button class="certificate-preview" type="button" data-certificate-open="hp-life-digital-business" aria-label="View Introduction to Digital Business Skills certificate">
-              <span class="certificate-brand"><strong>hp</strong> LIFE <i></i> HP Foundation</span>
-              <span class="certificate-preview-kicker">CERTIFICATE OF COMPLETION</span>
-              <span class="certificate-preview-name">Michael Harrison Muriithi</span>
-              <span class="certificate-preview-course">Introduction to Digital Business Skills</span>
-              <span class="certificate-preview-description">Fundamentals of the digital economy, digital ways of working and practices for business transformation.</span>
-              <span class="certificate-preview-date">PRESENTED 30 NOVEMBER 2026</span>
-              <span class="certificate-preview-footer">HP LIFE · HP FOUNDATION</span>
-            </button>
-            <div class="certificate-card-info">
-              <div class="certificate-card-topline"><span class="certificate-type">BUSINESS · DIGITAL SKILLS</span><span class="certificate-earned"><i></i> Earned</span></div>
-              <h3>Introduction to Digital Business Skills</h3>
-              <p class="certificate-issuer">HP LIFE · HP Foundation</p>
-              <p class="certificate-description">Explored digital economy fundamentals, five digital ways of working, business transformation practices and tools.</p>
-              <div class="certificate-meta"><span>30 November 2026</span><span>Certificate of Completion</span></div>
-              <div class="certificate-actions">
-                <button class="text-link-button" type="button" data-certificate-open="hp-life-digital-business">View certificate ↗</button>
-                <a class="text-link-button" href="assets/certificates/introduction-to-digital-business-skills.pdf" download>Download PDF ↓</a>
-              </div>
-            </div>
-          </article>
+          <p class="certificate-empty" id="certificate-empty">No certificates have been added yet. Use the upload area below to add your first certificate.</p>
         </div>
-        <p class="certificate-note">More certificates will be added here as they are earned.</p>
+        <section class="certificate-upload" id="certificate-upload" aria-labelledby="certificate-upload-title">
+          <div class="certificate-upload-heading"><div><p class="eyebrow">YOUR CERTIFICATE LIBRARY</p><h3 id="certificate-upload-title">Add a certificate.</h3><p>Choose a PDF certificate, enter its details and preview it in your gallery.</p></div><span class="upload-icon" aria-hidden="true">＋</span></div>
+          <form id="certificate-upload-form">
+            <label class="certificate-file-label" for="certificate-file"><span class="upload-file-icon">↑</span><strong>Choose certificate PDF</strong><small id="certificate-file-name">PDF files only · Maximum 15 MB</small><input id="certificate-file" name="certificate-file" type="file" accept="application/pdf,.pdf" required></label>
+            <div class="certificate-upload-fields">
+              <label>Certificate title<input id="certificate-title" name="certificate-title" type="text" placeholder="e.g. Introduction to Digital Business Skills" required></label>
+              <label>Issuing organisation<input id="certificate-issuer" name="certificate-issuer" type="text" placeholder="e.g. HP LIFE · HP Foundation" required></label>
+              <label>Category<select id="certificate-category" name="certificate-category"><option value="technology">Technology</option><option value="business">Business</option><option value="digital-skills">Digital Skills</option><option value="professional">Professional Development</option></select></label>
+              <label>Date earned<input id="certificate-date" name="certificate-date" type="date"></label>
+            </div>
+            <div class="certificate-upload-actions"><button class="button button-primary" type="submit">Add to this browser's gallery ↗</button><button class="button button-secondary" type="reset">Clear form</button></div>
+            <p class="certificate-upload-note" id="certificate-upload-status" role="status">This creates a local preview in your current browser. To publish certificates for all visitors, the PDF must also be added to the website repository and the site redeployed.</p>
+          </form>
+        </section>
+        <p class="certificate-note">You can add more certificates at any time using the upload form above.</p>
+      </div>
+    </section>
       </div>
     </section>
 
@@ -123,13 +118,13 @@
     <section class="section contact-section" id="contact"><div class="container contact-inner"><p class="eyebrow">07 / GET IN TOUCH</p><h2>Have an opportunity<br>or an idea? <span class="gradient-text">Let's talk.</span></h2><p>I'm open to connecting about ICT opportunities, internships, collaborations and interesting projects.</p><div class="contact-actions"><a class="button button-primary" href="mailto:michaelmicky796@gmail.com?subject=Hello%20Michael%20Harrison%20Muthee%20Muriithi">Email me · Gmail ↗</a><a class="button button-secondary" href="https://wa.me/254710769139" target="_blank" rel="noopener noreferrer">WhatsApp · Chat now ↗</a><a class="button button-secondary" href="https://github.com/Nmickymichael" target="_blank" rel="noopener noreferrer">GitHub · View my work ↗</a></div><p class="contact-note">I look forward to hearing from you.</p></div></section>
       <dialog class="certificate-dialog" id="certificate-dialog" aria-labelledby="certificate-dialog-title">
       <div class="certificate-dialog-header">
-        <div><p class="eyebrow">CERTIFICATE DETAILS</p><h2 id="certificate-dialog-title">Introduction to Digital Business Skills</h2></div>
+        <div><p class="eyebrow">CERTIFICATE DETAILS</p><h2 id="certificate-dialog-title">Certificate details</h2></div>
         <button class="certificate-dialog-close" type="button" data-certificate-close aria-label="Close certificate viewer">×</button>
       </div>
       <div class="certificate-dialog-body">
-        <iframe title="HP LIFE Introduction to Digital Business Skills certificate" src="assets/certificates/introduction-to-digital-business-skills.pdf#toolbar=1&navpanes=0"></iframe>
+        <iframe title="Certificate document preview" id="certificate-dialog-frame" src="about:blank"></iframe>
       </div>
-      <div class="certificate-dialog-footer"><span>HP LIFE · Presented 30 November 2026</span><a class="button button-primary" href="assets/certificates/introduction-to-digital-business-skills.pdf" download>Download original PDF ↓</a></div>
+      <div class="certificate-dialog-footer"><span id="certificate-dialog-issuer">Certificate preview</span><a class="button button-primary" id="certificate-dialog-download" href="#" download>Download PDF ↓</a></div>
     </dialog>
   </main>
   <footer class="footer"><div class="container footer-inner"><a class="brand" href="#home"><span class="brand-mark">M</span><span>Mickoryn<span class="brand-dot">.</span></span></a><p>@ 2026 Mickoryn All rights reserved</p><div class="footer-contact"><a href="https://github.com/Nmickymichael" target="_blank" rel="noopener noreferrer">GitHub</a><a href="https://wa.me/254710769139" target="_blank" rel="noopener noreferrer">WhatsApp</a><a href="mailto:michaelmicky796@gmail.com">Gmail</a></div><a href="#home">Back to top ↑</a></div></footer>
