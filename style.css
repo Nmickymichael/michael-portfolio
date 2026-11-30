@@ -49,3 +49,7 @@
 .opentab-feature-mark{display:grid;place-items:center;width:75px;height:75px;border:1px solid rgba(240,68,56,.65);border-radius:50%;font:800 23px 'Space Grotesk',sans-serif;color:#f04438;transform:rotate(-12deg)}
 .opentab-feature-mark span{font-size:11px;margin-left:3px}
 .opentab-bottom{display:flex;justify-content:space-between;gap:8px;border-top:1px solid rgba(255,255,255,.15);padding-top:9px;font-size:6px;letter-spacing:1px;color:#aeb4c0}
+
+
+/* Subtle verification IDs in the continuous-learning cards */
+.certificate-code{font-size:10px;letter-spacing:.35px;opacity:.78;white-space:nowrap}
