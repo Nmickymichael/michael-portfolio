@@ -94,6 +94,10 @@
 .certificate-upload-fields input,.certificate-upload-fields select{width:100%;min-height:43px;padding:10px 12px;border:1px solid var(--line);border-radius:8px;background:var(--surface);color:var(--text);font:inherit;font-size:12px}
 .certificate-upload-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}.certificate-upload-note{font-size:11px;line-height:1.6;color:var(--muted);margin:15px 0 0}
 .certificate-empty{grid-column:1/-1;padding:24px;border:1px dashed var(--line);border-radius:11px;color:var(--muted);font-size:13px;text-align:center}
+.certificate-library-note{display:flex;align-items:flex-start;gap:15px;margin-top:30px;padding:22px;border:1px solid var(--line);border-radius:13px;background:var(--bg)}
+.certificate-library-note strong{display:block;font:600 15px 'Space Grotesk',sans-serif;color:var(--text)}
+.certificate-library-note p{margin:6px 0 0;color:var(--muted);font-size:12px;line-height:1.7;max-width:680px}
+
 @media(max-width:620px){.certificate-toolbar{align-items:flex-start;flex-direction:column}.certificate-grid{grid-template-columns:1fr}.certificate-upload{padding:18px}.certificate-upload-fields{grid-template-columns:1fr}}
 
 /* OPEN TAB featured-project preview */
