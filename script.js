@@ -119,3 +119,44 @@ async function loadGitHubProjects() {
 }
 
 loadGitHubProjects();
+
+
+// Certifications gallery filters and accessible PDF viewer.
+(() => {
+  const grid = document.getElementById('certificate-grid');
+  const filters = document.querySelectorAll('.certificate-filter');
+  const count = document.getElementById('certificate-count');
+  const dialog = document.getElementById('certificate-dialog');
+  if (!grid) return;
+
+  const cards = [...grid.querySelectorAll('.certificate-card')];
+  filters.forEach(button => {
+    button.addEventListener('click', () => {
+      const category = button.dataset.filter;
+      filters.forEach(filter => {
+        const active = filter === button;
+        filter.classList.toggle('active', active);
+        filter.setAttribute('aria-pressed', String(active));
+      });
+      let visible = 0;
+      cards.forEach(card => {
+        const matches = category === 'all' || card.dataset.category.split(' ').includes(category);
+        card.hidden = !matches;
+        if (matches) visible++;
+      });
+      if (count) count.textContent = visible + (visible === 1 ? ' certificate' : ' certificates');
+    });
+  });
+
+  document.querySelectorAll('[data-certificate-open]').forEach(button => {
+    button.addEventListener('click', () => {
+      if (dialog?.showModal) dialog.showModal();
+    });
+  });
+  dialog?.querySelectorAll('[data-certificate-close]').forEach(button => {
+    button.addEventListener('click', () => dialog.close());
+  });
+  dialog?.addEventListener('click', event => {
+    if (event.target === dialog) dialog.close();
+  });
+})();
