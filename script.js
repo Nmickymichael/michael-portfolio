@@ -129,7 +129,6 @@ loadGitHubProjects();
   const dialog = document.getElementById('certificate-dialog');
   if (!grid) return;
 
-  const cards = [...grid.querySelectorAll('.certificate-card')];
   filters.forEach(button => {
     button.addEventListener('click', () => {
       const category = button.dataset.filter;
@@ -139,12 +138,15 @@ loadGitHubProjects();
         filter.setAttribute('aria-pressed', String(active));
       });
       let visible = 0;
+      const cards = [...grid.querySelectorAll('.certificate-card')];
       cards.forEach(card => {
         const matches = category === 'all' || card.dataset.category.split(' ').includes(category);
         card.hidden = !matches;
         if (matches) visible++;
       });
       if (count) count.textContent = visible + (visible === 1 ? ' certificate' : ' certificates');
+      const allBadge = document.querySelector('.certificate-filter[data-filter="all"] span');
+      if (allBadge) allBadge.textContent = String(cards.length);
     });
   });
 
